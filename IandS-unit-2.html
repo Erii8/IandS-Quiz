@@ -1,0 +1,147 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Doble — Revolución Industrial</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 40px;
+        max-width: 900px;
+        margin: auto;
+    }
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0003;
+        margin-bottom: 25px;
+    }
+    h2 { margin-bottom: 10px; }
+    .correcto { color: green; font-weight: bold; }
+    .incorrecto { color: red; font-weight: bold; }
+    input {
+        padding: 8px;
+        width: 250px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Quiz Doble — Revolución Industrial</h1>
+    <p>Puntuación: <span id="score">0</span></p>
+</div>
+
+<!-- Pregunta A: Año -->
+<div class="card">
+    <h2 id="pregA"></h2>
+    <input id="inputAno" type="text" placeholder="Escribe el año...">
+    <button onclick="comprobarAno()">Comprobar año</button>
+    <p id="resultadoA"></p>
+</div>
+
+<!-- Pregunta B: Persona -->
+<div class="card">
+    <h2 id="pregB"></h2>
+    <input id="inputPersona" type="text" placeholder="Escribe la persona...">
+    <button onclick="comprobarPersona()">Comprobar persona</button>
+    <p id="resultadoB"></p>
+</div>
+
+<button onclick="nuevaDoblePregunta()">Siguiente conjunto</button>
+
+<script>
+// =========================
+// BASE DE DATOS
+// =========================
+const data = [
+    { año: 1733, persona: "John Kay", impacto: "lanzadera volante (flying shuttle)" },
+    { año: 1765, persona: "James Hargreaves", impacto: "Spinning Jenny (hiladora)" },
+    { año: 1767, persona: "Richard Arkwright", impacto: "Water Frame (hiladora hidráulica)" },
+    { año: 1769, persona: "James Watt", impacto: "máquina de vapor mejorada" },
+
+    { año: 1784, persona: "Henry Cort", impacto: "técnica del pudelado" },
+
+    { año: 1796, persona: "Edward Jenner", impacto: "primera vacuna (viruela)" },
+
+    { año: 1804, persona: "Richard Trevithick", impacto: "primera locomotora a vapor" },
+
+    { año: 1829, persona: "George Stephenson", impacto: "locomotora Rocket" },
+    { año: 1830, persona: "Manchester–Liverpool Railway", impacto: "segunda línea ferroviaria importante" },
+
+
+    { año: 1854, persona: "Louis Pasteur", impacto: "teoría germinal de las enfermedades" },
+
+
+
+    { año: 1879, persona: "Thomas Edison & Joseph Swan", impacto: "lámpara incandescente práctica" },
+
+    { año: 1895, persona: "Wilhelm Röntgen", impacto: "rayos X" },
+
+];
+
+let score = 0;
+let currentItem = null;
+
+// =========================
+// NUEVO SET DE PREGUNTAS
+// =========================
+function nuevaDoblePregunta() {
+    document.getElementById("resultadoA").textContent = "";
+    document.getElementById("resultadoB").textContent = "";
+    document.getElementById("inputAno").value = "";
+    document.getElementById("inputPersona").value = "";
+
+    currentItem = data[Math.floor(Math.random() * data.length)];
+
+    // Pregunta A — Año
+    document.getElementById("pregA").textContent = `¿En qué año ocurrió lo siguiente?: "${currentItem.impacto}"`;
+
+    // Pregunta B — Persona
+    document.getElementById("pregB").textContent = `¿Quién realizó lo siguiente?: "${currentItem.impacto}"`;
+}
+
+// =========================
+// VALIDAR AÑO
+// =========================
+function comprobarAno() {
+    const input = document.getElementById("inputAno").value.trim();
+    const correcto = currentItem.año.toString();
+
+    if (input === correcto) {
+        document.getElementById("resultadoA").innerHTML = "<span class='correcto'>✔️ Correcto</span>";
+        score++;
+    } else {
+        document.getElementById("resultadoA").innerHTML = `<span class='incorrecto'>❌ Incorrecto</span> (Correcto: ${correcto})`;
+    }
+
+    document.getElementById("score").textContent = score;
+}
+
+// =========================
+// VALIDAR PERSONA
+// =========================
+function comprobarPersona() {
+    const input = document.getElementById("inputPersona").value.trim().toLowerCase();
+    const correcto = currentItem.persona.toLowerCase();
+
+    if (input === correcto) {
+        document.getElementById("resultadoB").innerHTML = "<span class='correcto'>✔️ Correcto</span>";
+        score++;
+    } else {
+        document.getElementById("resultadoB").innerHTML = `<span class='incorrecto'>❌ Incorrecto</span> (Correcto: ${currentItem.persona})`;
+    }
+
+    document.getElementById("score").textContent = score;
+}
+
+// iniciar
+nuevaDoblePregunta();
+</script>
+
+</body>
+</html>
